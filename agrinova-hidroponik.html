@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinova Hidroponik — Sayur Segar, Dipanen Hari Ini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1F1B;
+    --bg-alt:#152B24;
+    --panel:#1B342C;
+    --ink:#F3F7EE;
+    --ink-dim:#AFC2B8;
+    --lime:#C8F169;
+    --pink:#FF5FA8;
+    --line:rgba(243,247,238,0.14);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Big Shoulders Display',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.02;
+  }
+  .mono{
+    font-family:'Space Mono',monospace;
+    letter-spacing:0.03em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,31,27,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:900;font-size:22px;letter-spacing:0.02em;
+    text-transform:uppercase;display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);}
+  .nav-links{display:flex;gap:28px;font-size:14px;}
+  .nav-links a{color:var(--ink-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--lime);}
+  .nav-cta{
+    background:var(--lime);color:#0E1F1B;font-weight:600;font-size:13px;
+    padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;
+  }
+  .burger{display:none;background:none;border:none;color:var(--ink);font-size:22px;cursor:pointer;}
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ===== READOUT STRIP (signature element) ===== */
+  .strip{
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;white-space:nowrap;
+    padding:11px 0;
+  }
+  .strip-track{
+    display:inline-flex;gap:48px;
+    animation:scroll 28s linear infinite;
+    font-family:'Space Mono',monospace;font-size:13px;color:var(--ink-dim);
+  }
+  .strip-track span{color:var(--lime);}
+  .strip-track .pink{color:var(--pink);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion:reduce){.strip-track{animation:none;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:80px 0 56px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:12px;color:var(--lime);
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--lime);}
+  .hero h1{font-size:clamp(40px,7vw,78px);font-weight:900;}
+  .hero h1 .accent{color:var(--lime);}
+  .hero p.lead{
+    margin-top:20px;font-size:17px;color:var(--ink-dim);max-width:460px;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--lime);color:#0E1F1B;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,241,105,0.25);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink-dim);}
+
+  /* hero visual: grow chart card */
+  .grow-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;position:relative;
+  }
+  .grow-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .grow-card-head .tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-dim);}
+  .grow-card-head .blink{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);animation:blink 1.6s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .leaf{
+    width:100%;aspect-ratio:1/0.85;border-radius:10px;
+    background:radial-gradient(120% 100% at 30% 20%, #2A4A3B, #142922 70%);
+    position:relative;overflow:hidden;margin-bottom:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .leaf svg{width:58%;height:58%;}
+  .readout-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .readout-rows div{font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-dim);}
+  .readout-rows div b{display:block;color:var(--ink);font-size:18px;font-weight:700;margin-top:2px;}
+  .readout-rows div b.lime{color:var(--lime);}
+  .readout-rows div b.pink{color:var(--pink);}
+  @media (max-width:840px){
+    .hero-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:84px 0;}
+  .section-head{max-width:600px;margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(28px,4vw,44px);font-weight:800;}
+  .section-head p{color:var(--ink-dim);margin-top:14px;font-size:15.5px;}
+
+  /* about */
+  .about{background:var(--bg-alt);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .about p{color:var(--ink-dim);font-size:16px;margin-bottom:16px;}
+  .about strong{color:var(--ink);}
+  .stat-row{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap;}
+  .stat-row div b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:34px;color:var(--lime);}
+  .stat-row div span{font-size:13px;color:var(--ink-dim);}
+  .open-note{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;font-size:14.5px;color:var(--ink-dim);
+  }
+  .open-note b{color:var(--lime);}
+
+  /* products */
+  .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .product-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:border-color .2s, transform .2s;
+  }
+  .product-card:hover{border-color:var(--lime);transform:translateY(-4px);}
+  .product-visual{
+    aspect-ratio:1/0.8;border-radius:10px;margin-bottom:18px;
+    background:radial-gradient(120% 100% at 70% 10%, #233E32, #131F1B 75%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .product-visual svg{width:46%;height:46%;}
+  .product-card h3{font-size:22px;font-weight:800;margin-bottom:6px;}
+  .product-card .sub{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-dim);margin-bottom:14px;}
+  .product-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:14px;}
+  .product-stats div{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-dim);}
+  .product-stats div b{display:block;color:var(--ink);font-size:14px;}
+  @media (max-width:840px){.product-grid{grid-template-columns:1fr;}}
+
+  /* why */
+  .why{background:var(--bg-alt);}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .why-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .why-card .num{font-family:'Space Mono',monospace;color:var(--lime);font-size:13px;flex-shrink:0;padding-top:3px;}
+  .why-card h3{font-size:18px;font-weight:700;text-transform:none;font-family:'Work Sans';margin-bottom:6px;}
+  .why-card p{font-size:14px;color:var(--ink-dim);}
+  @media (max-width:760px){.why-grid{grid-template-columns:1fr;}}
+
+  /* how to order */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .step{position:relative;padding-left:0;}
+  .step .step-num{
+    font-family:'Big Shoulders Display',sans-serif;font-size:48px;font-weight:900;
+    color:transparent;-webkit-text-stroke:1.5px var(--line);display:block;margin-bottom:10px;
+  }
+  .step h3{font-size:19px;font-weight:700;text-transform:none;font-family:'Work Sans';margin-bottom:8px;}
+  .step p{font-size:14px;color:var(--ink-dim);}
+  @media (max-width:840px){.steps{grid-template-columns:1fr;}}
+
+  /* contact / social */
+  .contact{background:var(--bg-alt);}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;}
+  .contact h2{font-size:clamp(28px,4vw,42px);font-weight:800;}
+  .contact p.lead{color:var(--ink-dim);margin-top:14px;font-size:15.5px;max-width:440px;}
+  .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .social-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;align-items:center;gap:14px;transition:border-color .2s, transform .2s;
+  }
+  .social-card:hover{transform:translateY(-3px);}
+  .social-card svg{width:26px;height:26px;flex-shrink:0;}
+  .social-card .label{font-size:12px;color:var(--ink-dim);}
+  .social-card .name{font-weight:700;font-size:15px;}
+  .social-card.wa:hover{border-color:#25D366;}
+  .social-card.ig:hover{border-color:#E1306C;}
+  .social-card.tt:hover{border-color:#69C9D0;}
+  .social-card.fb:hover{border-color:#1877F2;}
+  @media (max-width:840px){.contact-grid{grid-template-columns:1fr;}}
+  @media (max-width:480px){.social-grid{grid-template-columns:1fr;}}
+
+  /* footer */
+  footer{padding:40px 0 100px;border-top:1px solid var(--line);}
+  .footer-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .mono{font-size:12px;color:var(--ink-dim);}
+  .footer-social{display:flex;gap:14px;}
+  .footer-social a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .footer-social a svg{width:16px;height:16px;}
+  .footer-social a:hover{border-color:var(--lime);}
+
+  /* floating whatsapp */
+  .float-wa{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    animation:pulse 2.4s infinite;
+  }
+  .float-wa svg{width:28px;height:28px;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5);}70%{box-shadow:0 0 0 14px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+  @media (prefers-reduced-motion:reduce){.float-wa{animation:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>AGRINOVA</div>
+    <div class="nav-links">
+      <a href="#produk">Produk</a>
+      <a href="#kenapa">Kenapa Hidroponik</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/6287835291636?text=Halo%20Agrinova%2C%20saya%20mau%20tanya%20produk%20hidroponik" target="_blank" rel="noopener">
+      Pesan via WA
+    </a>
+  </nav>
+</header>
+
+<!-- signature readout strip -->
+<div class="strip">
+  <div class="strip-track mono">
+    <span>pH 6.0</span> · EC 1.8 mS/cm · <span class="pink">SUHU AIR 24°C</span> · PANEN HARI KE-21 · <span>TANPA PESTISIDA</span> · AKSES INFO TERBUKA UNTUK SEMUA ·
+    <span>pH 6.0</span> · EC 1.8 mS/cm · <span class="pink">SUHU AIR 24°C</span> · PANEN HARI KE-21 · <span>TANPA PESTISIDA</span> · AKSES INFO TERBUKA UNTUK SEMUA ·
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow mono">SISTEM TANAM AIR · TANPA TANAH</div>
+      <h1>SAYUR SEGAR,<br>DIPANEN <span class="accent">HARI INI.</span></h1>
+      <p class="lead">Agrinova Hidroponik menanam selada, sawi, dan kangkung dengan sistem air bernutrisi terkontrol — bersih, renyah, dan bebas pestisida. Informasi produk ini terbuka untuk siapa saja, kapan saja, tanpa batasan akses.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://wa.me/6287835291636?text=Halo%20Agrinova%2C%20saya%20mau%20pesan%20sayur%20hidroponik" target="_blank" rel="noopener">
+          Pesan Sekarang
+        </a>
+        <a class="btn btn-ghost" href="#produk">Lihat Produk</a>
+      </div>
+    </div>
+    <div class="grow-card">
+      <div class="grow-card-head">
+        <span class="tag mono">GROW LOG — TRAY 01</span>
+        <span class="blink"></span>
+      </div>
+      <div class="leaf">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 90C50 90 20 78 20 45C20 22 38 10 50 10C62 10 80 22 80 45C80 78 50 90 50 90Z" stroke="#C8F169" stroke-width="2.5"/>
+          <path d="M50 90V20" stroke="#C8F169" stroke-width="2"/>
+          <path d="M50 35C50 35 35 38 32 50" stroke="#C8F169" stroke-width="1.5" opacity="0.6"/>
+          <path d="M50 55C50 55 65 58 68 70" stroke="#C8F169" stroke-width="1.5" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="readout-rows mono">
+        <div>PH NUTRISI<b class="lime">6.0</b></div>
+        <div>EC<b class="pink">1.8 mS</b></div>
+        <div>USIA TANAM<b>21 HARI</b></div>
+        <div>STATUS<b class="lime">SIAP PANEN</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="tentang">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow mono">TENTANG KAMI</div>
+      <h2 style="font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:18px;">Bertani dengan Air, Bukan Asumsi</h2>
+      <p>Agrinova Hidroponik adalah produsen sayuran daun yang menggunakan sistem hidroponik — metode tanam tanpa tanah dengan larutan nutrisi yang diukur secara presisi. <strong>Setiap tray dipantau</strong> dari pH, kepekatan nutrisi (EC), hingga suhu air, supaya hasil panen konsisten: segar, bersih, dan renyah.</p>
+      <p>Website ini dibuat sebagai sumber informasi resmi produk kami — <strong>terbuka untuk diakses siapa saja, tanpa login dan tanpa batasan</strong> jumlah pengunjung.</p>
+      <div class="stat-row">
+        <div><b>0</b><span>Pestisida Kimia</span></div>
+        <div><b>3</b><span>Jenis Sayuran</span></div>
+        <div><b>21</b><span>Hari Masa Tanam</span></div>
+      </div>
+    </div>
+    <div class="open-note">
+      <b>Akses Tanpa Batas.</b><br><br>
+      Halaman ini bisa dilihat oleh berapa pun pengunjung, kapan saja, dari perangkat apa saja — tanpa kuota akun atau dinding pembayaran. Cukup bagikan tautannya.
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="produk">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">PRODUK</div>
+      <h2>Tiga Sayuran, Satu Standar Kesegaran</h2>
+      <p>Dipanen sesuai pesanan agar sampai ke tangan Anda dalam kondisi paling segar.</p>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="55" r="32" stroke="#C8F169" stroke-width="2.5"/>
+            <circle cx="50" cy="55" r="20" stroke="#C8F169" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="50" cy="55" r="9" stroke="#C8F169" stroke-width="1.5" opacity="0.6"/>
+          </svg>
+        </div>
+        <h3>Selada Hidroponik</h3>
+        <div class="sub mono">LACTUCA SATIVA · DAUN KERITING</div>
+        <div class="product-stats">
+          <div>TEKSTUR<b>Renyah</b></div>
+          <div>PANEN<b>21 Hari</b></div>
+          <div>COCOK UNTUK<b>Salad, Burger</b></div>
+          <div>PENYIMPANAN<b>Kulkas 5–7 Hari</b></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 85V25" stroke="#C8F169" stroke-width="2.5"/>
+            <path d="M50 35C50 35 30 38 26 52" stroke="#C8F169" stroke-width="2"/>
+            <path d="M50 50C50 50 70 53 74 67" stroke="#C8F169" stroke-width="2"/>
+            <path d="M50 65C50 65 32 67 28 78" stroke="#C8F169" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Sawi Hidroponik</h3>
+        <div class="sub mono">BRASSICA JUNCEA · DAUN HIJAU</div>
+        <div class="product-stats">
+          <div>TEKSTUR<b>Lembut, Segar</b></div>
+          <div>PANEN<b>25 Hari</b></div>
+          <div>COCOK UNTUK<b>Tumis, Sup</b></div>
+          <div>PENYIMPANAN<b>Kulkas 4–6 Hari</b></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-visual">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 88V18" stroke="#C8F169" stroke-width="2.5"/>
+            <path d="M50 30C50 30 65 28 70 18" stroke="#C8F169" stroke-width="2"/>
+            <path d="M50 45C50 45 33 43 28 33" stroke="#C8F169" stroke-width="2"/>
+            <path d="M50 60C50 60 65 58 70 48" stroke="#C8F169" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Kangkung Hidroponik</h3>
+        <div class="sub mono">IPOMOEA AQUATICA · BATANG MUDA</div>
+        <div class="product-stats">
+          <div>TEKSTUR<b>Renyah, Berair</b></div>
+          <div>PANEN<b>18 Hari</b></div>
+          <div>COCOK UNTUK<b>Tumis, Plecing</b></div>
+          <div>PENYIMPANAN<b>Kulkas 3–5 Hari</b></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY HYDROPONIC -->
+<section class="why" id="kenapa">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">KENAPA HIDROPONIK</div>
+      <h2>Lebih Terkontrol, Lebih Bersih</h2>
+      <p>Tanpa tanah berarti tanpa lumpur, gulma, dan banyak hama — hasilnya sayur yang lebih higienis dari hulu ke meja makan.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="num mono">A</span>
+        <div><h3>Bebas Pestisida Kimia</h3><p>Sistem tertutup membuat hama lebih mudah dikendalikan secara alami, tanpa semprotan kimia.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="num mono">B</span>
+        <div><h3>Nutrisi Terukur</h3><p>Setiap tangki dipantau pH dan EC-nya, sehingga tanaman tumbuh dengan asupan yang konsisten.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="num mono">C</span>
+        <div><h3>Lebih Higienis</h3><p>Tanpa kontak tanah, akar dan daun tetap bersih sejak masa tanam hingga panen.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="num mono">D</span>
+        <div><h3>Hemat Air & Lahan</h3><p>Air bersirkulasi dalam sistem tertutup, jauh lebih efisien dibanding pertanian konvensional.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="cara-pesan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow mono">CARA PESAN</div>
+      <h2>Tiga Langkah, Sayur Sampai</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Pilih Sayuran</h3>
+        <p>Tentukan jenis dan jumlah dari selada, sawi, atau kangkung sesuai kebutuhan Anda.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Hubungi via WhatsApp</h3>
+        <p>Kirim pesan ke nomor WhatsApp kami untuk konfirmasi stok, harga, dan jadwal panen.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Terima Pesanan</h3>
+        <p>Sayur dipanen dan dikirim dalam kondisi segar, sesuai kesepakatan pengiriman.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / SOCIAL -->
+<section class="contact" id="kontak">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow mono">TERHUBUNG DENGAN KAMI</div>
+      <h2>Pantau & Pesan Lewat Sosial Media</h2>
+      <p class="lead">Ikuti aktivitas panen harian dan tanya jawab seputar produk lewat platform favorit Anda.</p>
+    </div>
+    <div class="social-grid">
+
+      <a class="social-card wa" href="https://wa.me/6287835291636?text=Halo%20Agrinova%2C%20saya%20mau%20tanya%20produk%20hidroponik" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.4-.6-2.5-1.5-3.5-2.9-.1-.2-.1-.3.1-.5.2-.2.4-.4.6-.7.1-.2.1-.4 0-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.8-1.1 1.6-1.1 2.7 0 1.7 1.4 3.4 1.6 3.6.2.2 2.3 3.5 5.5 4.7 2.7 1 2.7.7 3.2.6.5-.1 1.6-.7 1.8-1.3.2-.7.2-1.2.1-1.3-.1-.1-.3-.2-.6-.4ZM12 2.5C6.8 2.5 2.6 6.7 2.6 12c0 1.9.5 3.6 1.5 5.1L3 21.5l4.5-1.2c1.4.8 3 1.2 4.5 1.2 5.2 0 9.4-4.2 9.4-9.5S17.2 2.5 12 2.5Z"/></svg>
+        <div><div class="label mono">WHATSAPP</div><div class="name">Chat Langsung</div></div>
+      </a>
+
+      <a class="social-card ig" href="https://www.instagram.com/amarmhmd28?igsh=ZXNiMzFwY2w0dDMz" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="#E1306C"/></svg>
+        <div><div class="label mono">INSTAGRAM</div><div class="name">@amarmhmd28</div></div>
+      </a>
+
+      <a class="social-card tt" href="https://vt.tiktok.com/ZSQKKcJm5/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#69C9D0"><path d="M16.5 3c.3 1.8 1.5 3.2 3.5 3.5v3a6.7 6.7 0 0 1-3.5-1v6.7a4.8 4.8 0 1 1-4.8-4.8c.3 0 .6 0 .9.1v3a1.8 1.8 0 1 0 1.6 1.8V3h2.3Z"/></svg>
+        <div><div class="label mono">TIKTOK</div><div class="name">Video Panen Harian</div></div>
+      </a>
+
+      <a class="social-card fb" href="https://www.facebook.com/share/1cnQUJ3Q69/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+        <div><div class="label mono">FACEBOOK</div><div class="name">Halaman Resmi</div></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="mono">© 2026 AGRINOVA HIDROPONIK — INFORMASI TERBUKA, TANPA BATAS AKSES</div>
+    <div class="footer-social">
+      <a href="https://wa.me/6287835291636" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="#F3F7EE"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.4-.6-2.5-1.5-3.5-2.9-.1-.2-.1-.3.1-.5.2-.2.4-.4.6-.7.1-.2.1-.4 0-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.8-1.1 1.6-1.1 2.7 0 1.7 1.4 3.4 1.6 3.6.2.2 2.3 3.5 5.5 4.7 2.7 1 2.7.7 3.2.6.5-.1 1.6-.7 1.8-1.3.2-.7.2-1.2.1-1.3-.1-.1-.3-.2-.6-.4ZM12 2.5C6.8 2.5 2.6 6.7 2.6 12c0 1.9.5 3.6 1.5 5.1L3 21.5l4.5-1.2c1.4.8 3 1.2 4.5 1.2 5.2 0 9.4-4.2 9.4-9.5S17.2 2.5 12 2.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/amarmhmd28?igsh=ZXNiMzFwY2w0dDMz" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F3F7EE" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+      </a>
+      <a href="https://vt.tiktok.com/ZSQKKcJm5/" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="#F3F7EE"><path d="M16.5 3c.3 1.8 1.5 3.2 3.5 3.5v3a6.7 6.7 0 0 1-3.5-1v6.7a4.8 4.8 0 1 1-4.8-4.8c.3 0 .6 0 .9.1v3a1.8 1.8 0 1 0 1.6 1.8V3h2.3Z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/share/1cnQUJ3Q69/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="#F3F7EE"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/6287835291636?text=Halo%20Agrinova%2C%20saya%20mau%20tanya%20produk%20hidroponik" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.4-.6-2.5-1.5-3.5-2.9-.1-.2-.1-.3.1-.5.2-.2.4-.4.6-.7.1-.2.1-.4 0-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.8-1.1 1.6-1.1 2.7 0 1.7 1.4 3.4 1.6 3.6.2.2 2.3 3.5 5.5 4.7 2.7 1 2.7.7 3.2.6.5-.1 1.6-.7 1.8-1.3.2-.7.2-1.2.1-1.3-.1-.1-.3-.2-.6-.4ZM12 2.5C6.8 2.5 2.6 6.7 2.6 12c0 1.9.5 3.6 1.5 5.1L3 21.5l4.5-1.2c1.4.8 3 1.2 4.5 1.2 5.2 0 9.4-4.2 9.4-9.5S17.2 2.5 12 2.5Z"/></svg>
+</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const target=document.querySelector(a.getAttribute('href'));
+      if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+</script>
+
+</body>
+</html>
